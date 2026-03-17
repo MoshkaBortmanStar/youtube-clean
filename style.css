@@ -1,0 +1,95 @@
+/*
+  ГЛАВНАЯ СТРАНИЦА — скрываем весь контентный блок.
+  YouTube рендерит ленту рекомендаций внутри #primary и ytd-rich-grid-renderer.
+  Скрываем их через display:none, чтобы пользователь видел только наш поисковый блок.
+
+  HOMEPAGE — hide the entire content block.
+  YouTube renders the recommendation feed inside #primary and ytd-rich-grid-renderer.
+  We hide them with display:none so the user only sees our search block.
+*/
+ytd-browse[page-subtype="home"] #primary,
+ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+ytd-browse[page-subtype="home"] #contents {
+  display: none !important;
+}
+
+
+/*
+  СТРАНИЦА ВИДЕО — скрываем правую панель с рекомендациями.
+  #secondary и #related — это контейнеры боковой панели "Далее" и "Похожие видео".
+
+  VIDEO PAGE — hide the right sidebar with recommendations.
+  #secondary and #related are the containers for the "Up next" and "Related videos" sidebar.
+*/
+#secondary,
+ytd-watch-next-secondary-results-renderer,
+#related {
+  display: none !important;
+}
+
+/*
+  Когда боковая панель скрыта, растягиваем плеер на всю ширину страницы.
+
+  When the sidebar is hidden, stretch the player to fill the full page width.
+*/
+ytd-watch-flexy[is-two-columns_] #primary {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+
+/*
+  СТРАНИЦА ПОИСКА — скрываем рекламный блок справа.
+  На странице результатов поиска справа бывает дополнительная колонка с рекламой.
+
+  SEARCH PAGE — hide the ad block on the right.
+  On the search results page there's sometimes an extra right column with ads.
+*/
+ytd-search #secondary-container {
+  display: none !important;
+}
+
+
+/*
+  КОНЕЦ ВИДЕО — скрываем экран с рекомендациями после окончания видео.
+  Это два разных элемента: плашка "Следующее видео" и сетка с рекомендациями.
+
+  END OF VIDEO — hide the recommendation screen after the video ends.
+  These are two separate elements: the "Up next" card and the recommendations grid.
+*/
+.ytp-autonav-endscreen-upnext-container {
+  display: none !important;
+}
+
+.ytp-endscreen-content {
+  display: none !important;
+}
+
+
+/*
+  БОКОВОЕ МЕНЮ — скрываем пункт Shorts.
+  Ищем ссылку с title="Shorts" в обоих вариантах меню (полное и мини).
+
+  SIDEBAR MENU — hide the Shorts item.
+  We target the link with title="Shorts" in both menu variants (full and mini).
+*/
+ytd-guide-entry-renderer a[title="Shorts"],
+ytd-mini-guide-entry-renderer a[aria-label="Shorts"] {
+  display: none !important;
+}
+
+
+/*
+  БОКОВОЕ МЕНЮ — скрываем всю секцию "More from YouTube".
+  Секция содержит YouTube Music и YouTube Kids. Используем :has() —
+  он скрывает родительский блок если внутри него есть нужная ссылка.
+
+  SIDEBAR MENU — hide the entire "More from YouTube" section.
+  The section contains YouTube Music and YouTube Kids. We use :has() —
+  it hides the parent block if it contains the matching link inside.
+*/
+ytd-guide-section-renderer:has(ytd-guide-entry-renderer a[href="/channel/UCVo3LPkg5BUUV08kgT5m2rA"]),
+ytd-guide-section-renderer:has(ytd-guide-entry-renderer a[title="YouTube Music"]),
+ytd-guide-section-renderer:has(ytd-guide-entry-renderer a[title="YouTube Kids"]) {
+  display: none !important;
+}
